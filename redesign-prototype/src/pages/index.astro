@@ -1,0 +1,36 @@
+---
+// PROTOTYPE: six design directions for the one-page personal site, switchable via ?variant=A..F.
+import "../styles/global.css";
+import PrototypeSwitcher from "../components/PrototypeSwitcher.astro";
+import A from "../components/variants/A-Editorial.astro";
+import B from "../components/variants/B-Minimal.astro";
+import C from "../components/variants/C-Bold.astro";
+import D from "../components/variants/D-Programme.astro";
+import E from "../components/variants/E-Stage.astro";
+import F from "../components/variants/F-Bento.astro";
+
+const variants = [
+  { key: "A", name: "Editorial / classical", Component: A },
+  { key: "B", name: "Modern minimal", Component: B },
+  { key: "C", name: "Bold / expressive", Component: C },
+  { key: "D", name: "Concert programme", Component: D },
+  { key: "E", name: "Dark stage", Component: E },
+  { key: "F", name: "Bento grid", Component: F },
+];
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Julius Pranevičius — design prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=EB+Garamond:ital@0;1&family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;700&display=swap" />
+  </head>
+  <body>
+    {variants.map(({ key, Component }) => (
+      <div data-variant={key} hidden={key !== "A"}><Component /></div>
+    ))}
+    <PrototypeSwitcher variants={variants.map(({ key, name }) => ({ key, name }))} />
+  </body>
+</html>

@@ -1,0 +1,49 @@
+---
+// PROTOTYPE: floating variant switcher. ← / → keys or the arrows cycle ?variant=.
+interface Props { variants: { key: string; name: string }[] }
+const { variants } = Astro.props;
+---
+{import.meta.env.DEV && (
+  <div id="proto-switcher" data-variants={JSON.stringify(variants)}
+    class="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-fuchsia-600 p-1 font-mono text-sm text-white shadow-2xl ring-4 ring-white">
+    <button data-step="-1" class="rounded-full px-3 py-1.5 hover:bg-white/20" aria-label="Previous variant">←</button>
+    <span data-label class="min-w-56 text-center"></span>
+    <button data-step="1" class="rounded-full px-3 py-1.5 hover:bg-white/20" aria-label="Next variant">→</button>
+  </div>
+)}
+
+<script>
+  const bar = document.getElementById("proto-switcher");
+  const variants: { key: string; name: string }[] = JSON.parse(bar?.dataset.variants ?? "[]");
+  const label = bar?.querySelector("[data-label]");
+
+  function show(key: string) {
+    const v = variants.find((v) => v.key === key) ?? variants[0];
+    document.querySelectorAll<HTMLElement>("[data-variant]").forEach((el) => {
+      el.hidden = el.dataset.variant !== v.key;
+    });
+    if (label) label.textContent = `${v.key} (${v.name})`;
+    const url = new URL(location.href);
+    url.searchParams.set("variant", v.key);
+    history.replaceState(null, "", url);
+    window.scrollTo(0, 0);
+  }
+
+  function step(dir: number) {
+    const current = new URL(location.href).searchParams.get("variant") ?? variants[0].key;
+    const i = variants.findIndex((v) => v.key === current);
+    show(variants[(i + dir + variants.length) % variants.length].key);
+  }
+
+  bar?.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) =>
+    b.addEventListener("click", () => step(Number(b.dataset.step))),
+  );
+  document.addEventListener("keydown", (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest("input, textarea, [contenteditable]")) return;
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+
+  show(new URL(location.href).searchParams.get("variant") ?? variants[0].key);
+</script>

@@ -1,0 +1,78 @@
+---
+// E — Dark stage / cinematic: black stage, full-bleed spotlight photo, thin light type,
+// brass gold accent. Teaching materials shown as a shelf of booklet covers.
+import { site, bio, projects, materials, norway, photos } from "../../content";
+const covers = ["from-[#3b2f1e] to-[#16120c]", "from-[#1e2a3b] to-[#0c1016]", "from-[#3b1e24] to-[#160c0e]", "from-[#24331f] to-[#0e140c]", "from-[#33301f] to-[#14130c]", "from-[#2b2b2b] to-[#0d0d0d]"];
+---
+<div class="min-h-screen bg-black font-inter text-neutral-200 antialiased">
+  <section class="relative h-screen min-h-[640px] overflow-hidden">
+    <img src="/photos/large-4.jpg" alt={photos[3].alt} class="absolute inset-0 h-full w-full object-cover object-[50%_25%] opacity-80" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/60"></div>
+    <nav class="relative flex justify-between px-6 py-6 text-xs tracking-[0.3em] uppercase md:px-12">
+      <span>Pranevičius</span>
+      <span class="hidden gap-8 md:flex"><a href="#e-work">Work</a><a href="#e-library">Library</a><a href="#e-press">Press</a><a href="#e-contact">Contact</a></span>
+    </nav>
+    <div class="absolute inset-x-0 bottom-0 px-6 pb-16 md:px-12">
+      <p class="text-xs tracking-[0.4em] text-[#c9a45c] uppercase">Horn</p>
+      <h1 class="mt-3 text-6xl font-extralight tracking-tight text-white md:text-9xl">Julius Pranevičius</h1>
+      <p class="mt-4 max-w-xl text-lg font-light text-neutral-300">{site.role}. Soloist, chamber musician and guest principal across Scandinavia.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-16 px-6 py-28 md:grid-cols-2 md:px-12">
+    <p class="text-2xl leading-relaxed font-extralight text-white">{bio[0]}</p>
+    <div class="space-y-5 text-neutral-400">{bio.slice(1).map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="relative overflow-hidden border-y border-[#c9a45c]/30">
+    <img src="/photos/large-1.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-20" />
+    <div class="relative mx-auto max-w-6xl px-6 py-24 md:px-12">
+      <p class="text-xs tracking-[0.4em] text-[#c9a45c] uppercase">Auditions · Deadline {norway.deadline}</p>
+      <h2 class="mt-4 text-5xl font-extralight text-white md:text-7xl">{norway.title}</h2>
+      <p class="mt-6 max-w-2xl text-lg text-neutral-300">{norway.lede}</p>
+      <a href={norway.href} class="mt-8 inline-block border border-[#c9a45c] px-6 py-3 text-xs tracking-[0.3em] text-[#c9a45c] uppercase hover:bg-[#c9a45c] hover:text-black">Join the horn studio</a>
+    </div>
+  </section>
+
+  <section id="e-work" class="mx-auto max-w-6xl px-6 py-28 md:px-12">
+    <h2 class="text-xs tracking-[0.4em] text-[#c9a45c] uppercase">Work</h2>
+    <div class="mt-10 grid gap-px bg-neutral-800 md:grid-cols-2">
+      {projects.map((p) => (
+        <a href={p.href} class="group bg-black p-8 hover:bg-neutral-950">
+          <h3 class="text-3xl font-extralight text-white group-hover:text-[#c9a45c]">{p.title}</h3>
+          <p class="mt-3 text-neutral-400">{p.blurb}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="e-library" class="bg-neutral-950 py-28">
+    <div class="mx-auto max-w-6xl px-6 md:px-12">
+      <h2 class="text-xs tracking-[0.4em] text-[#c9a45c] uppercase">The library — free for students</h2>
+      <div class="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
+        {materials.map((m, i) => (
+          <div class="group">
+            <a href={m.files[0].href} class={`flex aspect-[1/1.414] flex-col justify-between bg-gradient-to-br ${covers[i]} p-4 shadow-2xl ring-1 ring-white/10 transition group-hover:-translate-y-2`}>
+              <span class="text-[0.6rem] tracking-[0.3em] text-[#c9a45c] uppercase">J. Pranevičius</span>
+              <span class="text-lg leading-tight font-light text-white">{m.title}</span>
+            </a>
+            <p class="mt-3 flex flex-wrap gap-x-2 text-xs text-neutral-400">
+              {m.files.map((f) => <a href={f.href} class="hover:text-[#c9a45c]">{f.label}</a>)}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="e-press" class="py-28">
+    <h2 class="px-6 text-xs tracking-[0.4em] text-[#c9a45c] uppercase md:px-12">Press photos</h2>
+    <div class="mt-10 flex snap-x gap-4 overflow-x-auto px-6 pb-6 md:px-12">
+      {photos.map((p) => <a href={p.large} class="shrink-0 snap-start"><img src={p.src} alt={p.alt} loading="lazy" class="h-[60vh] max-h-[520px] opacity-80 transition hover:opacity-100" /></a>)}
+    </div>
+  </section>
+
+  <footer id="e-contact" class="border-t border-neutral-900 px-6 py-24 text-center md:px-12">
+    <a href={`mailto:${site.email}`} class="text-3xl font-extralight text-white hover:text-[#c9a45c] md:text-5xl">{site.email}</a>
+  </footer>
+</div>

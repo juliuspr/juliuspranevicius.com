@@ -1,0 +1,78 @@
+---
+// B — Modern minimal: sticky identity column on the left, everything else is a quiet
+// list on the right. Inter, monochrome, one brass accent.
+import { site, bio, projects, materials, norway, photos } from "../../content";
+---
+<div class="min-h-screen bg-white font-inter text-neutral-900 antialiased">
+  <div class="mx-auto grid max-w-7xl md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <aside class="px-6 pt-10 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-between md:py-12 md:pl-12">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight">{site.name}</h1>
+        <p class="mt-1 text-neutral-500">{site.tagline}</p>
+        <img src="/photos/large-7.jpg" alt={photos[6].alt} class="mt-8 aspect-[3/4] w-full max-w-sm rounded-sm object-cover" />
+      </div>
+      <nav class="mt-8 flex flex-col gap-1 text-sm text-neutral-500 max-md:hidden">
+        <a href="#b-about" class="hover:text-neutral-900">About</a>
+        <a href="#b-projects" class="hover:text-neutral-900">Projects</a>
+        <a href="#b-materials" class="hover:text-neutral-900">Teaching materials</a>
+        <a href="#b-press" class="hover:text-neutral-900">Press</a>
+        <a href={`mailto:${site.email}`} class="mt-3 text-[#a8742a] hover:underline">{site.email}</a>
+      </nav>
+    </aside>
+
+    <main class="px-6 pb-32 md:py-12 md:pr-12">
+      <section id="b-about" class="pt-12 md:pt-[30vh]">
+        <p class="text-3xl leading-snug font-light tracking-tight md:text-4xl">
+          Professor of horn at the Norwegian Academy of Music. Former principal horn of the Norwegian Radio Orchestra.
+          <span class="text-neutral-400">Soloist, chamber musician, teacher.</span>
+        </p>
+        <div class="mt-10 space-y-4 text-neutral-600 leading-relaxed">{bio.slice(1).map((p) => <p>{p}</p>)}</div>
+      </section>
+
+      <a href={norway.href} class="group mt-20 flex items-center justify-between gap-6 border border-neutral-200 p-6 hover:border-neutral-900">
+        <div>
+          <p class="text-xs font-medium tracking-wider text-[#a8742a] uppercase">Apply by {norway.deadline}</p>
+          <p class="mt-1 text-xl font-medium">{norway.title}</p>
+          <p class="mt-1 text-sm text-neutral-500">Bachelor & Master · Norwegian Academy of Music</p>
+        </div>
+        <span class="text-2xl transition group-hover:translate-x-1">→</span>
+      </a>
+
+      <section id="b-projects" class="mt-24">
+        <h2 class="text-xs font-medium tracking-wider text-neutral-400 uppercase">Projects</h2>
+        <ul class="mt-4 divide-y divide-neutral-200 border-t border-neutral-200">
+          {projects.map((p) => (
+            <li><a href={p.href} class="flex items-baseline justify-between gap-6 py-4 hover:text-[#a8742a]">
+              <span class="font-medium">{p.title}{p.older && <span class="ml-2 text-xs text-neutral-400">earlier</span>}</span>
+              <span class="hidden text-right text-sm text-neutral-500 sm:block">{p.blurb}</span>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="b-materials" class="mt-24">
+        <h2 class="text-xs font-medium tracking-wider text-neutral-400 uppercase">Teaching materials · free PDFs</h2>
+        <ul class="mt-4 divide-y divide-neutral-200 border-t border-neutral-200">
+          {materials.map((m) => (
+            <li class="grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:gap-8">
+              <div>
+                <p class="font-medium">{m.title}</p>
+                <p class="mt-1 text-sm text-neutral-500">{m.blurb}</p>
+              </div>
+              <div class="flex flex-wrap items-start gap-1.5 sm:justify-end">
+                {m.files.map((f) => <a href={f.href} class="rounded-full border border-neutral-300 px-3 py-1 text-xs whitespace-nowrap hover:border-[#a8742a] hover:text-[#a8742a]">{f.label} ↓</a>)}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="b-press" class="mt-24">
+        <h2 class="text-xs font-medium tracking-wider text-neutral-400 uppercase">Press photos</h2>
+        <div class="mt-4 grid grid-cols-3 gap-2">
+          {photos.map((p) => <a href={p.large}><img src={p.src} alt={p.alt} loading="lazy" class="aspect-square w-full object-cover grayscale transition hover:grayscale-0" /></a>)}
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
